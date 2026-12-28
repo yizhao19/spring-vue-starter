@@ -26,11 +26,28 @@ public class JwtService {
     }
 
     public String issue(String subject) {
+        return issue(subject, java.util.List.of());
+    }
+
+    /** 签发带角色的令牌，roles 写入 claims 供 RBAC 鉴权使用。 */
+    public String issue(String subject, java.util.List<String> roles) {
         long exp = Instant.now().getEpochSecond() + ttlSeconds;
         String header = b64("{\"alg\":\"HS256\",\"typ\":\"JWT\"}");
-        String payload = b64("{\"sub\":\"" + subject + "\",\"exp\":" + exp + "}");
+        String payload = b64("{\"sub\":\"" + subject + "\",\"roles\":\""
+                + String.join(",", roles) + "\",\"exp\":" + exp + "}");
         String unsigned = header + "." + payload;
         return unsigned + "." + sign(unsigned);
+    }
+
+    /** 解析令牌中的角色列表（先验签再解析，无效返回空）。 */
+    public java.util.List<String> roles(String token) {
+        if (verify(token) == null) {
+            return java.util.List.of();
+        }
+        String payload = new String(Base64.getUrlDecoder().decode(token.split("\\.")[1]),
+                StandardCharsets.UTF_8);
+        String roles = payload.replaceAll(".*\"roles\":\"([^\"]*)\".*", "$1");
+        return roles.isBlank() ? java.util.List.of() : java.util.List.of(roles.split(","));
     }
 
     /** 校验签名与过期时间，返回 subject；无效返回 null。 */
