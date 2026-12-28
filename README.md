@@ -52,9 +52,9 @@ docker-compose.yml
 ## 路线图
 
 - [x] JWT 鉴权、统一响应、全局异常、路由守卫、Docker 部署
-- [ ] MyBatis-Plus + MySQL 用户模块（替换演示账号）
-- [ ] RBAC 权限模型与菜单动态路由
-- [ ] 接口文档（OpenAPI）与 E2E 测试
+- [x] MyBatis-Plus + MySQL 用户模块（替换演示账号）
+- [x] RBAC 权限模型与菜单动态路由
+- [x] 接口文档（OpenAPI）与 E2E 测试
 
 ## License
 
