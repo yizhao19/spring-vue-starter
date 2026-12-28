@@ -9,6 +9,14 @@
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
+## 业务场景
+
+**问题**：每个新业务系统都要重搭登录鉴权、权限、统一响应、部署，重复劳动且容易漏掉安全细节，上线周期被基础设施拖住。
+
+**方案**：Spring Boot 3 + Vue 3 开箱脚手架：JWT 鉴权、RBAC 角色权限与前端动态菜单、MyBatis-Plus + MySQL 用户模块、统一响应与全局异常、OpenAPI 文档、Docker Compose 一键部署（含 MySQL）。
+
+**效果**：克隆后改业务代码即可开发；演示账号与数据库账号开关切换；CI 同时验证后端测试与前端构建，E2E 脚本冒烟登录链路。
+
 ## 为什么需要它
 
 每个全栈项目都要重复搭一遍：登录鉴权、统一响应格式、异常处理、前端请求拦截、路由守卫、容器化部署。
