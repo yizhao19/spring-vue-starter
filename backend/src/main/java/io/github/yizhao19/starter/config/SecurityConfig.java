@@ -20,6 +20,7 @@ import java.util.List;
 
 /** 无状态 JWT 鉴权：登录与健康检查放行，其余接口需携带 Bearer Token。 */
 @Configuration
+@org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
@@ -28,7 +29,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/api/health").permitAll()
+                        .requestMatchers("/api/auth/login", "/api/health", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(new JwtFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
                 .build();
@@ -48,7 +49,10 @@ public class SecurityConfig {
             if (header != null && header.startsWith("Bearer ")) {
                 String subject = jwtService.verify(header.substring(7));
                 if (subject != null) {
-                    var auth = new UsernamePasswordAuthenticationToken(subject, null, List.of());
+                    var authorities = jwtService.roles(header.substring(7)).stream()
+                            .map(role -> new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_" + role))
+                            .toList();
+                    var auth = new UsernamePasswordAuthenticationToken(subject, null, authorities);
                     SecurityContextHolder.getContext().setAuthentication(auth);
                 }
             }
