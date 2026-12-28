@@ -1,4 +1,13 @@
 services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: starter
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
   backend:
     build: ./backend
     environment:
