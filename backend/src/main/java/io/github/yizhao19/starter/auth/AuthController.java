@@ -10,18 +10,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-/**
- * 登录示例：演示账号 admin / admin123（仅用于脚手架演示）。
- * 接入真实项目时替换为数据库用户 + BCrypt 密码校验。
- */
+/** 登录：默认演示账号 admin / admin123；app.user.db-enabled=true 时走数据库用户。 */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final JwtService jwtService;
+    private final io.github.yizhao19.starter.user.UserService userService;
 
-    public AuthController(JwtService jwtService) {
+    public AuthController(JwtService jwtService,
+                          io.github.yizhao19.starter.user.UserService userService) {
         this.jwtService = jwtService;
+        this.userService = userService;
     }
 
     public record LoginRequest(@NotBlank String username, @NotBlank String password) {
@@ -29,9 +29,8 @@ public class AuthController {
 
     @PostMapping("/login")
     public ApiResponse<Map<String, String>> login(@Valid @RequestBody LoginRequest request) {
-        if (!"admin".equals(request.username()) || !"admin123".equals(request.password())) {
-            throw new IllegalArgumentException("用户名或密码错误");
-        }
-        return ApiResponse.ok(Map.of("token", jwtService.issue(request.username())));
+        var roles = userService.authenticate(request.username(), request.password())
+                .orElseThrow(() -> new IllegalArgumentException("用户名或密码错误"));
+        return ApiResponse.ok(Map.of("token", jwtService.issue(request.username(), roles)));
     }
 }
