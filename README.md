@@ -2,6 +2,8 @@
 
 > Spring Boot 3 + Vue 3 全栈脚手架：JWT 鉴权、统一响应、全局异常、Docker Compose 一键部署，开箱即用。
 
+![预览](docs/preview.svg)
+
 ![CI](https://github.com/yizhao19/spring-vue-starter/actions/workflows/main.yml/badge.svg)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-6db33f?style=flat-square)
 ![Vue](https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square)
