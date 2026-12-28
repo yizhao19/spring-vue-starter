@@ -1,0 +1,10 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: spring-vue-starter
+app:
+  jwt:
+    # 生产环境务必通过环境变量注入强随机密钥
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32chars}
+    ttl-hours: 24
